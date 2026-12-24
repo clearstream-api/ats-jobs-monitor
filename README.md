@@ -12,6 +12,22 @@ npx -y ats-jobs-monitor stripe:greenhouse linear:ashby --keywords engineer,ai
 npx -y ats-jobs-monitor stripe:greenhouse --remote-only --json
 ```
 
+### Try filters without a board slug
+
+From a checkout with Node 18.3+, try the monitor's title, location and remote filters on a
+free sample of 500 US jobs from The [Jobs API](https://thejobsapi.com/).
+The sample refreshes daily at midnight UTC and needs no key.
+
+```bash
+node examples/preview.mjs --keywords engineer,designer
+node examples/preview.mjs --company "Example Inc" --remote-only
+```
+
+The example shows up to ten matches with posting links. Replace `Example Inc`
+with an employer name from the first run. The name filter ignores case.
+Names can overlap, and the sample can miss an employer entirely. Use a
+verified board slug for monitoring.
+
 ## GitHub Actions Usage (Scheduled Competitor Hiring Tracker)
 
 ```yaml
